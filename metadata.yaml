@@ -1,0 +1,10 @@
+name: astrbot_plugin_boxdeterrence
+display_name: 盒威慑
+short_desc: 退群或被人 @ 开盒时，发一份（纯虚构的）机密档案
+desc: 抽象整活插件：用 QQ 号哈希派生出一份「机密档案」——城市、IP、设备、搜索记录、威胁等级全是随机编的，IP 的前缀来自内置城市库所以看起来对得上地址，但不对应任何真实设备。支持「开盒 @某人」指令与群成员退群自动触发，可配置 60 秒后自动撤回（QQ），不采集任何真实个人信息。
+version: 1.1.0
+author: Azure
+repo: ""
+astrbot_version: ">=4.13.0"
+
+

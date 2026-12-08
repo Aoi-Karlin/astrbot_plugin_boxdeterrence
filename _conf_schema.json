@@ -1,0 +1,150 @@
+{
+  "trigger": {
+    "description": "触发方式",
+    "type": "object",
+    "items": {
+      "command_enabled": {
+        "description": "启用「开盒」指令",
+        "type": "bool",
+        "default": true
+      },
+      "command_cooldown": {
+        "description": "指令冷却（秒）",
+        "type": "int",
+        "default": 8,
+        "slider": {
+          "min": 0,
+          "max": 120,
+          "step": 1
+        },
+        "hint": "同一目标在该时间内重复开盒会被拒绝，0 表示不限制。"
+      },
+      "leave_enabled": {
+        "description": "群成员退群时自动触发",
+        "type": "bool",
+        "default": true,
+        "hint": "依赖 OneBot v11 的群成员减少通知（aiocqhttp）。"
+      },
+      "leave_announce": {
+        "description": "退群时先发一句预警",
+        "type": "bool",
+        "default": true
+      },
+      "leave_cooldown": {
+        "description": "退群触发冷却（秒）",
+        "type": "int",
+        "default": 10,
+        "slider": {
+          "min": 0,
+          "max": 300,
+          "step": 1
+        },
+        "hint": "防止有人连续拉人退群刷屏。"
+      }
+    }
+  },
+  "recall": {
+    "description": "自动撤回",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "发送后自动撤回",
+        "type": "bool",
+        "default": true,
+        "hint": "只对 QQ（OneBot v11 / aiocqhttp）生效：插件直接调用协议端接口发送以拿到 message_id，再定时删除。其他平台仍正常发送，只是不撤回。"
+      },
+      "delay": {
+        "description": "撤回延迟（秒）",
+        "type": "int",
+        "default": 60,
+        "slider": {
+          "min": 5,
+          "max": 300,
+          "step": 5
+        },
+        "hint": "QQ 群聊里机器人撤回自己的消息一般要在 2 分钟内，建议 30~110 秒。"
+      }
+    }
+  },
+  "access": {
+    "description": "权限",
+    "type": "object",
+    "items": {
+      "admin_only": {
+        "description": "开盒指令仅管理员可用",
+        "type": "bool",
+        "default": false
+      },
+      "allow_group": {
+        "description": "允许在群聊使用",
+        "type": "bool",
+        "default": true
+      }
+    }
+  },
+  "content": {
+    "description": "档案内容",
+    "type": "object",
+    "items": {
+      "show_avatar": {
+        "description": "档案上显示 QQ 头像",
+        "type": "bool",
+        "default": true,
+        "hint": "头像来自 QQ 公开头像接口；加载失败时显示名字首字。"
+      },
+      "salt": {
+        "description": "随机盐",
+        "type": "string",
+        "default": "",
+        "hint": "改一下，所有人现有的「档案」都会重新洗一遍。"
+      },
+      "disclaimer": {
+        "description": "虚构声明",
+        "type": "string",
+        "default": "",
+        "hint": "留空使用内置声明；会显示在卡片底部和文本档案里。"
+      }
+    }
+  },
+  "render": {
+    "description": "渲染",
+    "type": "object",
+    "items": {
+      "mode": {
+        "description": "渲染方式",
+        "type": "string",
+        "default": "auto",
+        "options": [
+          "auto",
+          "html",
+          "text"
+        ],
+        "labels": [
+          "自动（卡片优先）",
+          "只出卡片",
+          "只发文本"
+        ],
+        "hint": "auto 在 playwright 不可用时自动退回纯文本。"
+      },
+      "format": {
+        "description": "图片格式",
+        "type": "string",
+        "default": "jpeg",
+        "options": [
+          "jpeg",
+          "png"
+        ]
+      },
+      "quality": {
+        "description": "JPEG 质量",
+        "type": "int",
+        "default": 92,
+        "slider": {
+          "min": 60,
+          "max": 100,
+          "step": 1
+        }
+      }
+    }
+  }
+}

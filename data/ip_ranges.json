@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "note": "演示用城市/运营商前缀库。插件只会在此基础上随机拼接主机段，生成的都是虚构地址，不对应任何真实设备。",
+  "cities": [
+    {"city": "北京", "province": "北京", "districts": ["朝阳区", "海淀区", "丰台区"], "blocks": [
+      {"prefix": "123.116", "isp": "中国联通"},
+      {"prefix": "219.142", "isp": "中国电信"},
+      {"prefix": "221.130", "isp": "中国移动"}
+    ]},
+    {"city": "上海", "province": "上海", "districts": ["徐汇区", "浦东新区", "静安区"], "blocks": [
+      {"prefix": "101.80", "isp": "中国电信"},
+      {"prefix": "210.22", "isp": "中国联通"},
+      {"prefix": "117.135", "isp": "中国移动"}
+    ]},
+    {"city": "广州", "province": "广东", "districts": ["天河区", "越秀区", "番禺区"], "blocks": [
+      {"prefix": "113.96", "isp": "中国电信"},
+      {"prefix": "58.60", "isp": "中国联通"},
+      {"prefix": "120.196", "isp": "中国移动"}
+    ]},
+    {"city": "深圳", "province": "广东", "districts": ["南山区", "福田区", "龙岗区"], "blocks": [
+      {"prefix": "113.88", "isp": "中国电信"},
+      {"prefix": "58.60", "isp": "中国联通"},
+      {"prefix": "120.196", "isp": "中国移动"}
+    ]},
+    {"city": "杭州", "province": "浙江", "districts": ["西湖区", "拱墅区", "余杭区"], "blocks": [
+      {"prefix": "115.236", "isp": "中国电信"},
+      {"prefix": "60.191", "isp": "中国联通"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "宁波", "province": "浙江", "districts": ["鄞州区", "海曙区"], "blocks": [
+      {"prefix": "115.239", "isp": "中国电信"},
+      {"prefix": "60.190", "isp": "中国联通"}
+    ]},
+    {"city": "南京", "province": "江苏", "districts": ["鼓楼区", "建邺区", "江宁区"], "blocks": [
+      {"prefix": "114.222", "isp": "中国电信"},
+      {"prefix": "221.226", "isp": "中国联通"}
+    ]},
+    {"city": "苏州", "province": "江苏", "districts": ["姑苏区", "工业园区"], "blocks": [
+      {"prefix": "58.211", "isp": "中国电信"},
+      {"prefix": "221.224", "isp": "中国联通"}
+    ]},
+    {"city": "成都", "province": "四川", "districts": ["武侯区", "锦江区", "高新区"], "blocks": [
+      {"prefix": "171.88", "isp": "中国电信"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "武汉", "province": "湖北", "districts": ["洪山区", "江汉区"], "blocks": [
+      {"prefix": "119.96", "isp": "中国电信"},
+      {"prefix": "58.19", "isp": "中国联通"}
+    ]},
+    {"city": "西安", "province": "陕西", "districts": ["雁塔区", "碑林区"], "blocks": [
+      {"prefix": "113.140", "isp": "中国电信"},
+      {"prefix": "113.200", "isp": "中国联通"}
+    ]},
+    {"city": "重庆", "province": "重庆", "districts": ["渝中区", "沙坪坝区"], "blocks": [
+      {"prefix": "113.204", "isp": "中国电信"},
+      {"prefix": "113.207", "isp": "中国联通"}
+    ]},
+    {"city": "长沙", "province": "湖南", "districts": ["岳麓区", "芙蓉区"], "blocks": [
+      {"prefix": "222.240", "isp": "中国电信"},
+      {"prefix": "110.52", "isp": "中国联通"}
+    ]},
+    {"city": "郑州", "province": "河南", "districts": ["金水区", "二七区"], "blocks": [
+      {"prefix": "123.149", "isp": "中国联通"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "济南", "province": "山东", "districts": ["历下区", "市中区"], "blocks": [
+      {"prefix": "123.232", "isp": "中国联通"},
+      {"prefix": "60.208", "isp": "中国电信"}
+    ]},
+    {"city": "青岛", "province": "山东", "districts": ["市南区", "崂山区"], "blocks": [
+      {"prefix": "123.235", "isp": "中国联通"},
+      {"prefix": "58.56", "isp": "中国电信"}
+    ]},
+    {"city": "沈阳", "province": "辽宁", "districts": ["和平区", "浑南区"], "blocks": [
+      {"prefix": "218.24", "isp": "中国联通"},
+      {"prefix": "219.148", "isp": "中国电信"}
+    ]},
+    {"city": "大连", "province": "辽宁", "districts": ["中山区", "甘井子区"], "blocks": [
+      {"prefix": "218.25", "isp": "中国联通"},
+      {"prefix": "219.148", "isp": "中国电信"}
+    ]},
+    {"city": "哈尔滨", "province": "黑龙江", "districts": ["南岗区", "道里区"], "blocks": [
+      {"prefix": "219.147", "isp": "中国联通"},
+      {"prefix": "222.171", "isp": "中国电信"}
+    ]},
+    {"city": "长春", "province": "吉林", "districts": ["朝阳区", "南关区"], "blocks": [
+      {"prefix": "221.8", "isp": "中国联通"},
+      {"prefix": "222.168", "isp": "中国电信"}
+    ]},
+    {"city": "石家庄", "province": "河北", "districts": ["长安区", "裕华区"], "blocks": [
+      {"prefix": "121.28", "isp": "中国联通"},
+      {"prefix": "106.119", "isp": "中国电信"}
+    ]},
+    {"city": "太原", "province": "山西", "districts": ["小店区", "迎泽区"], "blocks": [
+      {"prefix": "221.204", "isp": "中国联通"},
+      {"prefix": "219.149", "isp": "中国电信"}
+    ]},
+    {"city": "合肥", "province": "安徽", "districts": ["蜀山区", "包河区"], "blocks": [
+      {"prefix": "114.97", "isp": "中国电信"},
+      {"prefix": "120.210", "isp": "中国移动"}
+    ]},
+    {"city": "福州", "province": "福建", "districts": ["鼓楼区", "台江区"], "blocks": [
+      {"prefix": "59.56", "isp": "中国电信"},
+      {"prefix": "110.80", "isp": "中国联通"}
+    ]},
+    {"city": "厦门", "province": "福建", "districts": ["思明区", "湖里区"], "blocks": [
+      {"prefix": "117.28", "isp": "中国电信"},
+      {"prefix": "110.87", "isp": "中国联通"}
+    ]},
+    {"city": "南昌", "province": "江西", "districts": ["东湖区", "青山湖区"], "blocks": [
+      {"prefix": "59.52", "isp": "中国电信"},
+      {"prefix": "220.175", "isp": "中国联通"}
+    ]},
+    {"city": "昆明", "province": "云南", "districts": ["五华区", "盘龙区"], "blocks": [
+      {"prefix": "116.52", "isp": "中国电信"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "贵阳", "province": "贵州", "districts": ["南明区", "云岩区"], "blocks": [
+      {"prefix": "58.42", "isp": "中国电信"},
+      {"prefix": "117.135", "isp": "中国移动"}
+    ]},
+    {"city": "南宁", "province": "广西", "districts": ["青秀区", "西乡塘区"], "blocks": [
+      {"prefix": "116.1", "isp": "中国电信"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "海口", "province": "海南", "districts": ["龙华区", "美兰区"], "blocks": [
+      {"prefix": "220.174", "isp": "中国电信"},
+      {"prefix": "221.11", "isp": "中国联通"}
+    ]},
+    {"city": "兰州", "province": "甘肃", "districts": ["城关区", "七里河区"], "blocks": [
+      {"prefix": "61.178", "isp": "中国电信"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "乌鲁木齐", "province": "新疆", "districts": ["天山区", "沙依巴克区"], "blocks": [
+      {"prefix": "61.138", "isp": "中国电信"},
+      {"prefix": "117.136", "isp": "中国移动"}
+    ]},
+    {"city": "天津", "province": "天津", "districts": ["南开区", "河西区"], "blocks": [
+      {"prefix": "125.36", "isp": "中国联通"},
+      {"prefix": "219.150", "isp": "中国电信"}
+    ]},
+    {"city": "东莞", "province": "广东", "districts": ["南城街道", "东城街道"], "blocks": [
+      {"prefix": "113.79", "isp": "中国电信"},
+      {"prefix": "120.196", "isp": "中国移动"}
+    ]},
+    {"city": "佛山", "province": "广东", "districts": ["禅城区", "南海区"], "blocks": [
+      {"prefix": "113.106", "isp": "中国电信"},
+      {"prefix": "120.196", "isp": "中国移动"}
+    ]}
+  ]
+}

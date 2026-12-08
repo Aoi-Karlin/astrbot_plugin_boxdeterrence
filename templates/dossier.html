@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>盒威慑 · 机密档案</title>
+<style>
+  :root {
+    --w: {{ width }}px;
+    --red: #ff3b3b;
+    --red-dim: rgba(255, 59, 59, 0.45);
+    --ink: #ece7e2;
+    --muted: #948c85;
+    --mono: "Consolas", "Cascadia Mono", "SFMono-Regular", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #08090b;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #root {
+    position: relative;
+    width: var(--w);
+    overflow: hidden;
+    background: #08090b;
+    color: var(--ink);
+    isolation: isolate;
+  }
+
+  /* ---------- 背景：暗房 + 红移 + 网格 ---------- */
+  .bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70% 55% at 82% 0%, rgba(255, 59, 59, 0.16) 0%, rgba(255, 59, 59, 0) 62%),
+      radial-gradient(55% 45% at 6% 100%, rgba(120, 20, 20, 0.22) 0%, rgba(120, 20, 20, 0) 60%),
+      linear-gradient(170deg, #101012 0%, #0a0a0c 55%, #0e0b0b 100%);
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 44px);
+    mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 100%);
+    opacity: 0.55;
+  }
+
+  .scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 180px 60px rgba(0, 0, 0, 0.75);
+    pointer-events: none;
+  }
+
+  /* ---------- 外框 ---------- */
+  .frame {
+    position: relative;
+    z-index: 2;
+    margin: 26px;
+    padding: 30px 34px 24px;
+    border: 1px solid rgba(255, 59, 59, 0.26);
+    background: linear-gradient(180deg, rgba(18, 16, 16, 0.72), rgba(10, 9, 9, 0.82));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  #root[data-trigger="leave"] .frame { border-color: rgba(255, 59, 59, 0.55); }
+
+  /* ---------- 头部 ---------- */
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: #0b0b0c;
+    font-weight: 900;
+    font-size: 24px;
+    box-shadow: 0 0 22px rgba(255, 59, 59, 0.45);
+  }
+
+  .brand b { display: block; font-size: 19px; letter-spacing: 4px; }
+  .brand i {
+    display: block;
+    margin-top: 3px;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 4.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .file-no {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .file-no b { display: block; margin-top: 4px; color: var(--red); font-size: 17px; letter-spacing: 3px; }
+
+  /* ---------- 警示条 ---------- */
+  .alert {
+    margin-top: 14px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 59, 59, 0.45);
+    background: rgba(255, 59, 59, 0.10);
+    color: #ff8f8f;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-family: var(--mono);
+  }
+
+  .alert::before { content: "▲ "; color: var(--red); }
+
+  /* ---------- 标题 ---------- */
+  .title { position: relative; margin-top: 22px; }
+
+  h1 {
+    margin: 0;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 10px;
+    font-weight: 900;
+    color: #f4efe9;
+    text-shadow: 2px 0 rgba(255, 59, 59, 0.55), -2px 0 rgba(60, 220, 255, 0.35);
+  }
+
+  .sub {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3.6px;
+    color: var(--muted);
+  }
+
+  .stamp {
+    position: absolute;
+    top: -6px;
+    right: 6px;
+    padding: 10px 18px;
+    border: 3px double var(--red);
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    transform: rotate(-11deg);
+    opacity: 0.72;
+    text-indent: 6px;
+  }
+
+  /* ---------- 主体 ---------- */
+  .body {
+    display: flex;
+    gap: 28px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .profile {
+    flex: none;
+    width: 286px;
+    padding-right: 26px;
+    border-right: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+
+  .avatar {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid rgba(255, 59, 59, 0.5);
+    background: #14100f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(255, 59, 59, 0.16);
+  }
+
+  .avatar span { font-size: 48px; font-weight: 900; color: rgba(255, 255, 255, 0.55); }
+
+  .avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.75) contrast(1.05);
+  }
+
+  .codename {
+    margin-top: 18px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+
+  .target { margin-top: 6px; font-size: 14px; color: #d6cfc8; }
+
+  .qq {
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  .threat { margin-top: 20px; }
+
+  .threat-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .threat-head b { color: var(--red); font-size: 22px; font-family: var(--mono); }
+
+  .bar { margin-top: 8px; height: 6px; background: rgba(255, 255, 255, 0.09); }
+
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8f3b, var(--red)); box-shadow: 0 0 12px rgba(255, 59, 59, 0.6); }
+
+  .threat-note {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* ---------- 字段表 ---------- */
+  .facts {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 15px;
+    min-width: 0;
+  }
+
+  .fact { min-width: 0; }
+
+  .fact label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 2.2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .fact span {
+    display: block;
+    margin-top: 4px;
+    font-size: 15.5px;
+    color: #ece7e2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- IP 条 ---------- */
+  .ipbox {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: rgba(255, 59, 59, 0.07);
+    border-left: 4px solid var(--red);
+    border-top: 1px solid rgba(255, 59, 59, 0.18);
+    border-bottom: 1px solid rgba(255, 59, 59, 0.18);
+  }
+
+  .ip-label {
+    flex: none;
+    font-size: 10.5px;
+    letter-spacing: 2.4px;
+    color: var(--muted);
+  }
+
+  .ip {
+    font-family: var(--mono);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(255, 59, 59, 0.35);
+  }
+
+  .ip-meta {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: #d9b6b6;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 搜索 / 外卖 ---------- */
+  .chips { display: flex; gap: 12px; margin-top: 14px; }
+
+  .chip {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.025);
+    min-width: 0;
+  }
+
+  .chip label {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .chip span {
+    display: block;
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: #ded8d2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- 最后一句话 ---------- */
+  .last {
+    margin-top: 16px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(255, 59, 59, 0.5);
+    font-size: 18px;
+    color: #f0e9e2;
+    letter-spacing: 0.5px;
+  }
+
+  .last small {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.4px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .disc { font-size: 11px; line-height: 1.7; color: #a3938c; letter-spacing: 0.4px; }
+
+  .disc b { color: var(--red); font-weight: 700; letter-spacing: 1px; }
+
+  .sig {
+    flex: none;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 1.4px;
+  }
+
+  .sig b { display: block; color: #d8cfc8; letter-spacing: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="root" data-trigger="{{ d.trigger }}">
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="scan"></div>
+  <div class="vignette"></div>
+
+  <div class="frame">
+    <header class="head">
+      <div class="brand">
+        <div class="logo">盒</div>
+        <div>
+          <b>盒威慑</b>
+          <i>BOX DETERRENCE</i>
+        </div>
+      </div>
+      <div class="file-no">
+        FILE NO.
+        <b>{{ d.file_no }}</b>
+      </div>
+    </header>
+
+    {% if d.trigger == "leave" %}
+    <div class="alert">退群行为已记录 · LEAVE DETECTED</div>
+    {% endif %}
+
+    <div class="title">
+      <h1>机密档案</h1>
+      <div class="sub">SUBJECT DOSSIER · 全部为虚构数据 / FICTIONAL</div>
+      <div class="stamp">TOP SECRET</div>
+    </div>
+
+    <div class="body">
+      <aside class="profile">
+        <div class="avatar">
+          <span>{{ d.initial }}</span>
+          {% if avatar %}<img src="{{ avatar }}" alt="" onerror="this.remove()">{% endif %}
+        </div>
+        <div class="codename">{{ d.codename }}</div>
+        {% if d.name %}<div class="target">{{ d.name }}</div>{% endif %}
+        <div class="qq">QQ {{ d.qq_masked }}</div>
+
+        <div class="threat">
+          <div class="threat-head"><span>威胁等级</span><b>{{ d.threat }}</b></div>
+          <div class="bar"><i style="width: {{ d.threat_pct }}%"></i></div>
+          <div class="threat-note">{{ d.threat_pct }}% · 盒指数 {{ d.box_index }}%</div>
+        </div>
+      </aside>
+
+      <section class="facts">
+        {% for label, value in facts %}
+        <div class="fact">
+          <label>{{ label }}</label>
+          <span>{{ value }}</span>
+        </div>
+        {% endfor %}
+      </section>
+    </div>
+
+    <div class="ipbox">
+      <div class="ip-label">出口 IP</div>
+      <div class="ip">{{ d.ip }}</div>
+      <div class="ip-meta">{{ d.isp }} · {{ d.province }} {{ d.city }} {{ d.district }}</div>
+    </div>
+
+    <div class="chips">
+      {% for search in d.searches %}
+      <div class="chip"><label>最近搜索</label><span>{{ search }}</span></div>
+      {% endfor %}
+      <div class="chip"><label>外卖偏好</label><span>{{ d.takeout }}</span></div>
+    </div>
+
+    <div class="last">
+      「{{ d.last_words }}」
+      <small>—— 退群前最后一句话（并不存在）</small>
+    </div>
+
+    <footer class="foot">
+      <div class="disc"><b>虚构声明</b> · {{ disclaimer }}</div>
+      <div class="sig">
+        <b>盒威慑 · 已归档</b>
+        {{ d.timestamp }}
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+window.__renderReady = false;
+(async () => {
+  try { await document.fonts.ready; } catch (e) {}
+  const imgs = Array.from(document.images);
+  const waitImg = (img) => img.complete ? Promise.resolve() : new Promise((res) => {
+    img.addEventListener('load', res, { once: true });
+    img.addEventListener('error', res, { once: true });
+  });
+  await Promise.race([
+    Promise.all(imgs.map(waitImg)),
+    new Promise((r) => setTimeout(r, 1200)),
+  ]);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.__renderReady = true;
+})();
+</script>
+</body>
+</html>
+
